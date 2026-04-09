@@ -3,6 +3,7 @@ package pack;
 import java.io.File;
 import java.io.IOException;
 
+import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -26,7 +27,9 @@ public class Scrrenshot {
 			File src = ts.getScreenshotAs(OutputType.FILE);
 			File dst = new File("screenshot.png");
 			
-			Files.copy(src,dst);
+	//		Files.copy(src,dst);
+			FileUtils.copyFile(src, dst);
+			
 			
 				
 	}
